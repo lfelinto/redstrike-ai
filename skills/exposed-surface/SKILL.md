@@ -36,6 +36,12 @@ DONE = `checklist.md` all `- [x]` · `review.md` PASS · every finding accepted.
 4. Templated exposure scan (info leak / misconfig / exposed panels / backups) · `nuclei -t http/exposures -t http/misconfiguration -t http/exposed-panels -t http/backups` · `nuclei.jsonl`
 5. Parameter fuzz/discovery (confirm hidden params; hand injection to the vuln agents) · `arjun`/`paramspider`/`x8` · `params_found.txt`
 6. Benign signature-confirm each candidate (body matches `refs/exposure_signatures.md`; soft-404/wildcard ruled out) · `curl` + match · `confirmed.jsonl` + `evidence/<id>/`
+6b. **Open-directory harvest (when step 6 confirms an `Index of /` listing)** — do NOT stop at "listing exists": enumerate the exposed tree one level, download the files (bounded) into `evidence/<id>/tree/`, and record a SHA256 inventory (`evidence/<id>/manifest.sha256`, `find . -type f -exec sha256sum {} +`). This is where malware/artifact intelligence lives — droppers, `*.war`/`*.jar`/`*.class`, `*.py` attacker scripts, WSDL/specs, token/api-key files, directory-listing logs (`http.log`) — each becomes a hash + a lead for `cve-intelligence`/OSINT and a hunted file in the client estate. Cap by size/count (e.g. `wget -r -l1 -np --no-parent --wait` with a byte budget) and note truncation. Exclude from the "do not mirror" rule: a full DB/heap dump stays signature-only, but an attacker tool directory is harvested whole · `wget -r`/`curl -O` + `sha256sum` · `evidence/<id>/tree/` + `manifest.sha256`
+6c. **Mine any captured server log, do not just store it** (e.g. an exposed `access.log`/`http.log`) — extract
+   distinct client IPs (and reverse/RDAP the notable ones), User-Agents, request paths/query strings, `CONNECT`
+   destinations and OOB/telemetry hosts (`ipinfo.io`, `oast.*`). A directory log tells you who else harvested
+   the same tree (token treated as public) and where the operator egressed. Emit `evidence/<id>/log_iocs.json`; hand
+   OOB domains to OSINT and internal targets to the report · `awk`/`sort -u`/`jq` · `log_iocs.json`
 7. De-dupe (vs `secrets`/`security-headers`/`privesc`) + classify (OWASP/CWE) + rate (CVSS) + write finding · synth · `findings.json`
 8. Emit report · synth · `report.md`
 9. /REVIEW SKILL · `review.md` · 10. /VERIFY · `verify.md`
@@ -65,7 +71,9 @@ ACTIVE → `_contract/roe-gate.md`. **GET/HEAD only**, benign — never write/de
 never DoS. **Rate-limit** to `scope.yaml` `rate_limit_rps`; in-scope hosts only; filter soft-404s
 (wildcard/catch-all) before claiming a hit. **No mass exfiltration** — prove exposure with a single
 signature read (one `/.git/HEAD`, one `.env` line); note reconstructability instead of mirroring the whole
-repo/DB/heapdump. **Redact** any secret to a fingerprint in evidence and hand live-secret validation to
+repo/DB/heapdump. **Exception — a confirmed `Index of /` directory listing is harvested** (step 6b): a
+listing already exposes the whole tree, so download it (bounded) + SHA256 manifest rather than a single
+signature. **Redact** any secret to a fingerprint in evidence and hand live-secret validation to
 `secrets`. Prefer the custom/sensitive wordlists (fewer, smarter requests) over mega-lists on prod.
 **nuclei detection-only:** scope nuclei to the exposure template dirs (`http/exposures/`,
 `http/misconfiguration/`, `http/exposed-panels/`, `http/backups/`) and defensively exclude active-exploit

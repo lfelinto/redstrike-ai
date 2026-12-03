@@ -20,6 +20,7 @@ Build the passive OSINT picture + wordlist seed terms. DONE = `checklist.md` `- 
 - Emails / employees / usernames (naming conventions)
 - Exposed assets: public cloud buckets, code repos, leaked secrets (NOTE only — never use)
 - Tech/stack hints; dork hits
+- Attacker OOB / telemetry domains (incident/CTI only): callback hosts seen in captures · `oast.*`, `*.interactsh.com`, IP-echo (`ipinfo.io`, `api.ipify.org`) — <Indicator type="oob-domain">IOCs</Indicator>
 - Terms for custom wordlists (product names, paths seen in CT/history, employee handles)
 
 ## Steps  (action · tool · output)
@@ -37,6 +38,14 @@ Build the passive OSINT picture + wordlist seed terms. DONE = `checklist.md` `- 
 5. Tech/stack + dork hits · Shodan/Google dorks · (into osint)
 5b. **Source-informed recon** — if the app is identifiable as OSS/known (title, banner, framework fingerprint, `/openapi`, a GitHub match) fetch and READ its upstream PUBLIC source to map planted/known bugs, default creds, parser configs and dangerous sinks; use it to seed the hunt (read-only, public — not target interaction) · GitHub/raw source · (into osint)
 6. Extract wordlist terms (products, paths, handles) · synth · `terms.txt`
+6b. **Attacker-infra neighbor pivot (incident/CTI engagements only)** — when scope declares an
+   attacker/third-party anchor (a C2 IP / `passive_reach`), pivot the hosting *block*, not just the single
+   host: enumerate same-`/24` siblings in Shodan (`net:<cidr>`) and flag any that share the C2's TLS/JA3
+   fingerprint, favicon hash, open-port signature, banner or hostname idiom as **candidate sibling infra**
+   (e.g. a second C2 `.225` with the same profile). Record each with the matching signal; never auto-block
+   the `/24` (shared tenants) — flag per-IP. Also collect any OOB/telemetry domains found in the same
+   evidence (e.g. `oast.live`/`oast.site`) as IOCs · Shodan `net:` / `ssl.cert.fingerprint:` + passive ·
+   (into `osint.json` `attacker_neighbors`)
 7. Consolidate — incl. the **T0 public-posture snapshot** (CT/cert issuer, exposed-asset inventory, tech/stack
    hints) so a later run can see a new cert, a newly-exposed asset, or a stack change between runs; this is the
    passive half of the recon fingerprint `mid-engagement-ir.md` / `surface_diff.py` diff against · synth · `osint.json`
