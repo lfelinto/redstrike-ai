@@ -53,6 +53,7 @@ def build_projection(scope_yaml: dict) -> dict:
     out = scope_yaml.get("out_of_scope", {}) or {}
     win = scope_yaml.get("window", {}) or {}
     oob = scope_yaml.get("oob", {}) or {}
+    passive = scope_yaml.get("passive_reach", {}) or {}
     proj = {
         "engagement": str(scope_yaml.get("engagement", "")),
         "authorized_by": str(scope_yaml.get("authorized_by", "")),
@@ -67,6 +68,14 @@ def build_projection(scope_yaml: dict) -> dict:
             "cidrs": _strlist(out.get("cidrs")),
             "urls": _strlist(out.get("urls")),
         },
+        # Third-party anchors that are CTI-EVIDENCE, not exclusion: an incident-response engagement
+        # (scope rule `passive_reach`) may READ these (RDAP/DNS/CT/Shodan) without a port scan.
+        # Emitted only when declared, so an ordinary pentest projection is byte-identical.
+        **(
+            {"passive_reach": {"domains": _strlist(passive.get("domains")),
+                               "cidrs": _strlist(passive.get("cidrs"))}}
+            if (passive.get("domains") or passive.get("cidrs")) else {}
+        ),
         "rules": scope_yaml.get("rules", {}) or {},
         "oob": {"collaborator": str(oob.get("collaborator", ""))},
         "generated_at": _dt.datetime.now(_dt.timezone.utc).isoformat().replace("+00:00", "Z"),
