@@ -8,6 +8,7 @@ Offensive tooling is deliberately NOT pre-approved — it stays interactively ga
 from __future__ import annotations
 
 import json
+import os
 import shlex
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -117,6 +118,12 @@ def build_sandbox(scope: dict | None) -> dict | None:
     """
     if not scope:
         return None
+    # Hosts where Claude Code's OS sandbox cannot initialize (bwrap "apply-seccomp: setgroups:
+    # Permission denied") fail EVERY Bash call, stalling autonomous runs at 0 progress. Setting
+    # REDSTRIKE_DISABLE_SANDBOX=1 emits only enabled=false; scope hook / rate gate / approvals
+    # all stay in force, so the input-matching scope gate remains the boundary.
+    if os.environ.get("REDSTRIKE_DISABLE_SANDBOX") == "1":
+        return {"enabled": False}
     ins = scope.get("in_scope", {}) or {}
     out = scope.get("out_of_scope", {}) or {}
     excluded = {str(x).strip().lower() for x in (out.get("domains") or [])}

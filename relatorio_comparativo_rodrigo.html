@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Redstrike x Strix — Resumo Comparativo (Rodrigo)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Redstrike x Strix — Resumo Comparativo (Rodrigo)</h1>
+</header>
+<h1
+id="resumo-de-contexto--comparativo--redstrike-claude-code--strix">Resumo
+de Contexto &amp; Comparativo — Redstrike (Claude Code) × Strix</h1>
+<p><strong>Para:</strong> Rodrigo · <strong>Data:</strong> 03/12/2026
+<strong>Assunto:</strong> Potencial da abordagem Redstrike (orquestração
+Claude Code + skills) na operação de pentest/IR, com comparativo de
+execução contra o Strix no mesmo alvo.</p>
+<hr />
+<h2 id="1-o-que-foi-entregue-desde-2711-números-reais">1. O que foi
+entregue desde 27/11 (números reais)</h2>
+<p>Três engagements rodados de ponta a ponta, dois ativos (CSF, lab) e
+um de resposta a incidente (Pine).</p>
+<table>
+<thead>
+<tr>
+<th>Engagement</th>
+<th>Tipo</th>
+<th>Categorias avaliadas</th>
+<th>Findings <em>aceitos</em></th>
+<th>Artefatos</th>
+<th>Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Banco CSF</strong> (Carrefour Soluções Financeiras)</td>
+<td>Pentest ativo (incidente)</td>
+<td>69 (14 attempted, 9 blocked, 22 skipped, 21 n/a)</td>
+<td><strong>3</strong> (de 11 brutos)</td>
+<td>176 JSON/MD</td>
+<td><strong>5,7 MB</strong></td>
+</tr>
+<tr>
+<td><strong>Banco Pine</strong> (SDP #82255)</td>
+<td>IR + CTI (passivo→ativo)</td>
+<td>69 (45 blocked = passive-only, por desenho)</td>
+<td>n/a (produto = inteligência)</td>
+<td>20 docs CTI/OSINT + <code>scan-c2</code> (43 arquivos)</td>
+<td><strong>840 KB</strong></td>
+</tr>
+<tr>
+<td><strong>Lab bancocn</strong></td>
+<td>Pentest ativo (referência)</td>
+<td>69 (4 attempted, 41 skipped)</td>
+<td><strong>2</strong> (de 2)</td>
+<td>46 JSON/MD</td>
+<td>2,3 MB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="findings-confirmados-csf--lab">Findings confirmados (CSF +
+Lab)</h3>
+<ul>
+<li>🟠 <strong>MEDIUM</strong> —
+<code>Apigee API Gateway Misconfiguration</code>: Unbound Variable
+Disclosure em <code>/aquisicao</code> e <code>/consignado</code> (Banco
+CSF).</li>
+<li>🟡 LOW — Cadeia TLS incompleta em
+<code>uatfatura.cartaosamsclub.com.br</code>.</li>
+<li>🟡 LOW — Cifras Non-PFS/CBC aceitas em
+<code>uatfatura.cartaosamsclub.com.br</code>.</li>
+<li>🟡 LOW — PHP 5.6.40 EOL exposto via <code>X-Powered-By</code>
+(lab).</li>
+<li>🟡 LOW — Admin panel com PHP source disclosure (lab).</li>
+</ul>
+<h3 id="entregável-pine-o-produto-bonito">Entregável Pine (o "produto
+bonito")</h3>
+<p><code>cti/RELATORIO_CONSOLIDADO_CTI.html</code> — <strong>58 KB, 13
+seções</strong>: executivo, partes, cronologia, atribuição, MITRE
+ATT&amp;CK, gaps de contenção, OSINT, recomendações, inventário ativo do
+C2, deliverables, limites. Fonte <code>.md</code> com <strong>1.856
+linhas / 15.340 palavras</strong>.</p>
+<p><strong>Destaques de inteligência no Pine:</strong></p>
+<ul>
+<li><strong>Atribuição à campanha BREEZE COMET (UNC5669)</strong>,
+confiança média-alta.</li>
+<li><strong>Inventário ativo do C2</strong> <code>84.32.64.72</code>: 49
+portas TCP, 41 arquivos baixados (via <code>scan-c2</code>).</li>
+<li><strong>CA SSH do operador comprometida</strong> (porta 47091):
+certificados forjados para principals <code>__administrator</code>,
+<code>admin</code>, <code>sup_devops</code>; principal
+<code>Vault-root-&lt;hash&gt;</code> liga ao Vault do Pine.</li>
+<li><strong>Painel de campanha</strong> (porta 8090): path-traversal
+write+read confirmado contra diretórios <strong>Autbank</strong> (HSM,
+Tomcat9, Certificados, Segurança).</li>
+<li><strong>Prova de alcance ao Banco Central (RSFN/SPI)</strong> com o
+certificado P110 → risco de fraude PIX em nome do banco.</li>
+</ul>
+<hr />
+<h2 id="2-a-abordagem-redstrike-por-que-entrega-mais">2. A abordagem
+Redstrike (por que entrega mais)</h2>
+<p>O Redstrike <strong>não é um scanner</strong> — é um
+<strong>orquestrador</strong> sobre o Claude Code com ~130 skills
+especializadas e <strong>revisores independentes por
+classe</strong>:</p>
+<ol type="1">
+<li><strong>Recon → ledgers de cobertura e superfície</strong> (não só
+"rodou", mas "testou X de Y superfícies").</li>
+<li><strong>Cada classe de vuln</strong> tem seu <em>context feeder</em>
+→ <em>executor</em> → <strong><code>&lt;classe&gt;-verify</code>
+(reviewer independente)</strong>. Só achado aprovado pelo revisor vai ao
+relatório.</li>
+<li><strong>Recall-audit + exhaustion-adversary</strong>: um agente
+dedicado tenta <em>refutar</em> o "trabalho completo" e aponta
+gaps.</li>
+<li><strong>Cadeias de ataque</strong>: compõe achados aceitos em
+kill-chains.</li>
+<li><strong>Relatório final</strong> consolidado, com CVSS normalizado e
+evidência.</li>
+</ol>
+<p><strong>Human-in-the-loop nos pontos certos:</strong> gates de
+aprovação só nas fases de <em>exploitation/post-exploitation</em> —
+detecção e PoC benigno rodam autônomos.</p>
+<hr />
+<h2 id="3-comparativo-com-strix-mesmo-alvo-banco-pine">3. Comparativo
+com Strix (mesmo alvo: Banco Pine)</h2>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th><strong>Redstrike (Claude Code)</strong></th>
+<th><strong>Strix 1.7.0</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Claude Opus/Sonnet (orquestrador + revisores)</td>
+<td>deepseek-v4-flash (5 agentes recon)</td>
+</tr>
+<tr>
+<td>Modo</td>
+<td>IR/CTI adaptativo + pentest</td>
+<td><code>deep</code>, multi-target (6 hosts)</td>
+</tr>
+<tr>
+<td>Saída</td>
+<td>Relatório consolidado 58 KB, 13 seções, atribuição</td>
+<td>SARIF + findings</td>
+</tr>
+<tr>
+<td>Revisão por achado</td>
+<td>Sim (<code>*-verify</code> independente)</td>
+<td>Não (single-pass por agente)</td>
+</tr>
+<tr>
+<td>Custo no alvo (Pine)</td>
+<td>~US$ <strong>11</strong></td>
+<td><strong>US$ 1,59</strong> (1.745 requests)</td>
+</tr>
+<tr>
+<td>Duplicados/ruído</td>
+<td>Baixo (revisão descarta)</td>
+<td>Alto: <strong>150 itens brutos → 3 consolidados</strong></td>
+</tr>
+<tr>
+<td>Atribuição a grupo</td>
+<td>Sim (BREEZE COMET/UNC5669, com base)</td>
+<td>Recon por-host</td>
+</tr>
+<tr>
+<td>Uso de evidência externa (scan-c2, chaves SSH)</td>
+<td>Sim — integrou 43 arquivos do scan ativo</td>
+<td>Não ingere evidência externa por padrão</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resultado-final-do-strix-no-pine-run-concluído">Resultado final
+do Strix no Pine (run concluído)</h3>
+<p>O Strix rodou <strong><code>deep</code>, 6 hosts, 1.745 requests, US$
+1,59</strong> e produziu <strong>150 itens brutos</strong>, dos quais
+<strong>3 findings reais</strong> consolidados (o resto foi descartado
+como "requires further review"):</p>
+<table>
+<thead>
+<tr>
+<th>Sev</th>
+<th>Achado</th>
+<th>Alvo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟠 <strong>HIGH</strong></td>
+<td>OAuth <code>redirect_uri</code> bypass (CWE-601)</td>
+<td><code>sso.pine.com</code> — cliente Keycloak
+<code>parcerias-interno</code></td>
+</tr>
+<tr>
+<td>🟡 MEDIUM</td>
+<td>CORS origin reflection com credenciais (CWE-942)</td>
+<td><code>gateway.pine.com/Varejo/ConsignadoPublico/BFF/TokenAmigoz</code></td>
+</tr>
+<tr>
+<td>🟡 LOW</td>
+<td>Trust em <code>X-Forwarded-Host</code> no <code>Set-Cookie</code>
+(CWE-346)</td>
+<td><code>gateway.pine.com</code> (mesmo endpoint)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Leitura:</strong> o Strix é <strong>muito barato e
+rápido</strong> (US$ 1,59 por um <code>deep</code> de 6 hosts) e é
+<strong>bom em superfície web ampla</strong> — os 3 achados estão em
+<code>*.pine.com</code> / <code>sso.pine.com</code> /
+<code>gateway.pine.com</code>, superfície que o Redstrike <strong>não
+cobriu</strong> (o Redstrike focou <code>bancopine.com.br</code> e o
+incidente no C2). Em troca, o Redstrike entregou o <strong>produto
+CTI/IR</strong> (atribuição, MITRE, inventário de 49 portas do C2,
+autbank/HSM, risco fraude PIX/BCB) que o Strix <strong>não
+produz</strong>. Custo do Redstrike é ~7× maior e mais lento, mas com
+<strong>revisão por achado</strong> e ledgers de cobertura provada; o
+Strix dá <strong>volume bruto</strong> com <strong>ruído alto</strong>
+(150→3). São <strong>complementares</strong>: Strix = triage barato e
+amplo de superfície web; Redstrike = aprofundamento verificado +
+inteligência de incidente.</p>
+<blockquote>
+<p><strong>Validação cruzada concluída:</strong> o Redstrike reexecutou
+os 3 achados do Strix de forma independente
+(<code>validation-strix/</code>) e <strong>confirmou 3/3</strong>
+(OAuth, CORS e host-header). O padrão de ouro apareceu: o Strix
+<em>achou</em> numa superfície que o Redstrike não olhava
+(<code>pine.com</code>, e categorias web travadas por
+<code>passive_only</code>) — e o Redstrike <em>confirmou</em> com
+disciplina de verificador.</p>
+</blockquote>
+<hr />
+<h2 id="4-recomendação">4. Recomendação</h2>
+<ul>
+<li><strong>Adotar Redstrike</strong> para engagements que exigem
+<strong>produto final auditável</strong> (cliente financeiro, incidente
+ativo): cobertura provada, revisão independente, relatório pronto.</li>
+<li><strong>Usar Strix</strong> como <strong>primeira passada
+barata</strong> em volume (triage), alimentando o Redstrike com
+superfície e pistas.</li>
+<li><strong>Diferencial defensável:</strong> o Redstrike provou que
+consegue <strong>operar IR/CTI</strong>, não só pentest — integrou
+evidência ativa (scan do C2), fez atribuição a grupo e mapeou MITRE —
+algo que ferramentas de scan não fazem.</li>
+</ul>
+<hr />
+<p><em>Documento de uso interno. Números extraídos diretamente dos
+ledgers e relatórios em <code>engagements/</code>.</em></p>
+</body>
+</html>
